@@ -1,69 +1,73 @@
 <?php
-// Файлы phpmailer
-require 'phpmailer/PHPMailer.php';
-require 'phpmailer/SMTP.php';
-require 'phpmailer/Exception.php';
+declare(strict_types=1);
 
-$title = "Тема письма";
-$file = $_FILES['file'];
+use PHPMailer\PHPMailer\Exception;
+use PHPMailer\PHPMailer\PHPMailer;
 
-$c = true;
-// Формирование самого письма
-$title = "Заголовок письма";
-foreach ( $_POST as $key => $value ) {
-  if ( $value != "" && $key != "project_name" && $key != "admin_email" && $key != "form_subject" ) {
-    $body .= "
-    " . ( ($c = !$c) ? '<tr>':'<tr style="background-color: #f8f8f8;">' ) . "
-      <td style='padding: 10px; border: #e9e9e9 1px solid;'><b>$key</b></td>
-      <td style='padding: 10px; border: #e9e9e9 1px solid;'>$value</td>
-    </tr>
-    ";
-  }
+require __DIR__ . '/phpmailer/PHPMailer.php';
+require __DIR__ . '/phpmailer/SMTP.php';
+require __DIR__ . '/phpmailer/Exception.php';
+
+header('Content-Type: application/json; charset=utf-8');
+
+$respond = static function (bool $success, string $message, int $status = 200): never {
+    http_response_code($status);
+    echo json_encode([
+        'success' => $success,
+        'message' => $message,
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+};
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    $respond(false, 'Метод запроса не поддерживается.', 405);
 }
 
-$body = "<table style='width: 100%;'>$body</table>";
+$name = trim((string) ($_POST['name'] ?? ''));
+$contact = trim((string) ($_POST['contact'] ?? ''));
+$message = trim((string) ($_POST['message'] ?? ''));
 
-// Настройки PHPMailer
-$mail = new PHPMailer\PHPMailer\PHPMailer();
+if ($name === '' || $contact === '') {
+    $respond(false, 'Заполни имя и контакт для ответа.', 422);
+}
+
+// Секреты задаются на сервере, а не хранятся в репозитории.
+$smtpHost = getenv('FLICK_SMTP_HOST') ?: 'smtp.gmail.com';
+$smtpUser = getenv('FLICK_SMTP_USERNAME') ?: '';
+$smtpPassword = getenv('FLICK_SMTP_PASSWORD') ?: '';
+$adminEmail = getenv('FLICK_ADMIN_EMAIL') ?: '';
+
+if ($smtpUser === '' || $smtpPassword === '' || $adminEmail === '') {
+    $respond(false, 'Форма подключена, но почтовый сервер ещё не настроен.', 503);
+}
+
+$safeName = htmlspecialchars($name, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$safeContact = htmlspecialchars($contact, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$safeMessage = nl2br(htmlspecialchars($message, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'));
+
+$mail = new PHPMailer(true);
 
 try {
-  $mail->isSMTP();
-  $mail->CharSet = "UTF-8";
-  $mail->SMTPAuth   = true;
-
-  // Настройки вашей почты
-  $mail->Host       = 'smtp.gmail.com'; // SMTP сервера вашей почты
-  $mail->Username   = ''; // Логин на почте
-  $mail->Password   = ''; // Пароль на почте
-  $mail->SMTPSecure = 'ssl';
-  $mail->Port       = 465;
-
-  $mail->setFrom('', 'Заявка с вашего сайта'); // Адрес самой почты и имя отправителя
-
-  // Получатель письма
-  $mail->addAddress('');
-
-  // Прикрипление файлов к письму
-  if (!empty($file['name'][0])) {
-    for ($ct = 0; $ct < count($file['tmp_name']); $ct++) {
-      $uploadfile = tempnam(sys_get_temp_dir(), sha1($file['name'][$ct]));
-      $filename = $file['name'][$ct];
-      if (move_uploaded_file($file['tmp_name'][$ct], $uploadfile)) {
-          $mail->addAttachment($uploadfile, $filename);
-          $rfile[] = "Файл $filename прикреплён";
-      } else {
-          $rfile[] = "Не удалось прикрепить файл $filename";
-      }
-    }
-  }
-
-  // Отправка сообщения
-  $mail->isHTML(true);
-  $mail->Subject = $title;
-  $mail->Body = $body;
-
-  $mail->send();
-
-} catch (Exception $e) {
-  $status = "Сообщение не было отправлено. Причина ошибки: {$mail->ErrorInfo}";
+    $mail->isSMTP();
+    $mail->Host = $smtpHost;
+    $mail->SMTPAuth = true;
+    $mail->Username = $smtpUser;
+    $mail->Password = $smtpPassword;
+    $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+    $mail->Port = 465;
+    $mail->CharSet = 'UTF-8';
+    $mail->setFrom($smtpUser, 'FLICK');
+    $mail->addAddress($adminEmail);
+    $mail->isHTML(true);
+    $mail->Subject = 'Новая заявка FLICK';
+    $mail->Body = "<h2>Новая заявка FLICK</h2>
+      <p><strong>Имя:</strong> {$safeName}</p>
+      <p><strong>Контакт:</strong> {$safeContact}</p>
+      <p><strong>Задачи:</strong><br>{$safeMessage}</p>";
+    $mail->AltBody = "Имя: {$name}\nКонтакт: {$contact}\nЗадачи: {$message}";
+    $mail->send();
+    $respond(true, 'Заявка отправлена. Скоро свяжемся с тобой.');
+} catch (Exception $exception) {
+    error_log('FLICK mail error: ' . $mail->ErrorInfo);
+    $respond(false, 'Не удалось отправить заявку. Попробуй ещё раз позже.', 500);
 }

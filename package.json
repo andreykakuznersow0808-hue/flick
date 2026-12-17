@@ -7,7 +7,7 @@
   "scripts": {
     "stylelint": "npx stylelint **/*.scss",
     "style-fix": "npx stylelint **/*.scss --fix",
-    "code": "editorconfig-checker",
+    "code": "git diff --check",
     "dev": "gulp",
     "build": "npm run stylelint && npm run code && gulp build --build",
     "cache": "gulp cache",
@@ -22,7 +22,7 @@
     "babel-loader": "^9.1.3",
     "browser-sync": "^3.0.2",
     "del": "^7.1.0",
-    "editorconfig-checker": "^5.1.5",
+    "editorconfig-checker": "^4.0.2",
     "gulp": "^5.0.0",
     "gulp-autoprefixer": "^9.0.0",
     "gulp-cheerio": "^1.0.0",
