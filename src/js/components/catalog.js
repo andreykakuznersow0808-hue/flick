@@ -15,24 +15,45 @@ const createSpecification = (label, value) => `
     <strong>${value}</strong>
   </div>`;
 
+const setExpanded = (card, isExpanded) => {
+  const button = card.querySelector('.product-card__summary');
+  const details = card.querySelector('.product-card__details');
+  card.classList.toggle('is-expanded', isExpanded);
+  button.setAttribute('aria-expanded', String(isExpanded));
+  details.setAttribute('aria-hidden', String(!isExpanded));
+};
+
 const createCard = (product) => {
   const detailsId = `${product.id}-details`;
   const card = document.createElement('article');
   card.className = 'product-card';
   card.dataset.brand = getProductGroup(product);
   card.innerHTML = `
+    <div class="product-card__visual">
+      <div class="product-card__image-stage">
+        <img class="product-card__image" src="${product.views.center}" width="360" height="260" loading="lazy" alt="${product.brand} ${product.name}, ${product.color}">
+      </div>
+      <div class="product-card__zones" role="group" aria-label="Ракурс мыши">
+        <button class="product-card__zone" type="button" data-view="left" aria-label="Левый ракурс">
+          <span>ЛЕВО</span>
+        </button>
+        <button class="product-card__zone is-active" type="button" data-view="center" aria-label="Центральный ракурс">
+          <span>ЦЕНТР</span>
+        </button>
+        <button class="product-card__zone" type="button" data-view="right" aria-label="Правый ракурс">
+          <span>ПРАВО</span>
+        </button>
+      </div>
+    </div>
     <button class="product-card__summary" type="button" aria-expanded="false" aria-controls="${detailsId}">
-      <span class="product-card__image-wrap">
-        <img class="product-card__image" src="${product.image}" width="360" height="220" loading="lazy" alt="${product.brand} ${product.name}, ${product.color}">
-        <span class="product-card__hint" aria-hidden="true">+</span>
-      </span>
-      <span class="product-card__body">
+      <span class="product-card__identity">
         <span class="product-card__meta">${product.brand}</span>
         <span class="product-card__title">${product.name}</span>
-        <span class="product-card__price-row">
-          <strong class="product-card__price">${formatPrice(product.price)}</strong>
-          <span class="product-card__color">${product.color}</span>
-        </span>
+        <span class="product-card__color">${product.color}</span>
+      </span>
+      <span class="product-card__price-block">
+        <strong class="product-card__price">${formatPrice(product.price)}</strong>
+        <span class="product-card__expand" aria-hidden="true">+</span>
       </span>
     </button>
     <div class="product-card__details" id="${detailsId}" aria-hidden="true">
@@ -47,13 +68,35 @@ const createCard = (product) => {
       </div>
     </div>`;
 
-  card.querySelector('.product-card__summary').addEventListener('click', () => {
-    const isExpanded = card.classList.toggle('is-expanded');
-    const button = card.querySelector('.product-card__summary');
-    const details = card.querySelector('.product-card__details');
-    button.setAttribute('aria-expanded', String(isExpanded));
-    details.setAttribute('aria-hidden', String(!isExpanded));
+  const visual = card.querySelector('.product-card__visual');
+  const image = card.querySelector('.product-card__image');
+  const zones = [...card.querySelectorAll('.product-card__zone')];
+
+  const setView = (view) => {
+    image.src = product.views[view];
+    image.alt = `${product.brand} ${product.name}, ${product.color}, ${view} ракурс`;
+    zones.forEach((zone) => zone.classList.toggle('is-active', zone.dataset.view === view));
+  };
+
+  Object.values(product.views).forEach((src) => {
+    const preload = new Image();
+    preload.src = src;
   });
+
+  zones.forEach((zone) => {
+    zone.addEventListener('pointerenter', () => setView(zone.dataset.view));
+    zone.addEventListener('focus', () => setView(zone.dataset.view));
+    zone.addEventListener('click', () => setView(zone.dataset.view));
+  });
+
+  visual.addEventListener('pointerleave', () => {
+    if (!visual.contains(document.activeElement)) setView('center');
+  });
+
+  card.querySelector('.product-card__summary').addEventListener('click', () => {
+    setExpanded(card, !card.classList.contains('is-expanded'));
+  });
+
   return card;
 };
 
