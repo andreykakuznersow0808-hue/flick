@@ -14,8 +14,9 @@ feedbackForm?.addEventListener('submit', async (event) => {
       body: new FormData(feedbackForm),
       headers: { Accept: 'application/json' }
     });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.message || 'Не удалось отправить заявку');
+    const contentType = response.headers.get('content-type') || '';
+    const result = contentType.includes('application/json') ? await response.json() : null;
+    if (!response.ok || !result?.success) throw new Error(result?.message || 'Не удалось отправить заявку');
     feedbackForm.reset();
     feedbackStatus.textContent = result.message || 'Заявка отправлена. Скоро свяжемся с тобой.';
   } catch (error) {
