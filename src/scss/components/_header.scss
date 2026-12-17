@@ -63,7 +63,9 @@
   display: grid;
   place-items: center;
   width: 42px;
+  border: 0;
   border-radius: 7px;
+  padding: 0;
   color: color('surface');
   background: color('blue');
 
@@ -74,6 +76,47 @@
     stroke-linecap: round;
     stroke-width: 1.8;
   }
+}
+
+.header-cart {
+  position: relative;
+  display: grid;
+  flex: 0 0 36px;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  padding: 0;
+  color: color('ink');
+  background: transparent;
+  transition: color .2s ease, transform .2s ease;
+
+  &:hover {
+    color: color('blue');
+    transform: translateY(-1px);
+  }
+}
+
+.header-cart__icon {
+  width: 24px;
+  height: 24px;
+}
+
+.header-cart__count {
+  position: absolute;
+  top: -2px;
+  right: -3px;
+  display: grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  padding: 0 4px;
+  color: color('surface');
+  background: color('blue');
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
 }
 
 .site-navigation {
@@ -173,6 +216,10 @@
 
   .menu-toggle {
     display: block;
+    margin-left: 0;
+  }
+
+  .header-cart {
     margin-left: auto;
   }
 }
