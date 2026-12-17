@@ -53,6 +53,10 @@
   outline: 0;
   background: transparent;
   font-size: 14px;
+
+  &:focus-visible {
+    outline: 0;
+  }
 }
 
 .site-search__submit {

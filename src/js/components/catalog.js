@@ -35,13 +35,10 @@ const createCard = (product) => {
       </div>
       <div class="product-card__zones" role="group" aria-label="Ракурс мыши">
         <button class="product-card__zone" type="button" data-view="left" aria-label="Левый ракурс">
-          <span>ЛЕВО</span>
         </button>
         <button class="product-card__zone is-active" type="button" data-view="center" aria-label="Центральный ракурс">
-          <span>ЦЕНТР</span>
         </button>
         <button class="product-card__zone" type="button" data-view="right" aria-label="Правый ракурс">
-          <span>ПРАВО</span>
         </button>
       </div>
     </div>
