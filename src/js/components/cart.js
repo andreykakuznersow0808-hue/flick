@@ -81,6 +81,7 @@ if (cartButton && cartPanel && cartItems && emptyState && totalElement) {
   });
 
   cartItems.addEventListener('click', (event) => {
+    event.stopPropagation();
     const removeButton = event.target.closest('[data-cart-remove]');
     if (!removeButton) return;
 
