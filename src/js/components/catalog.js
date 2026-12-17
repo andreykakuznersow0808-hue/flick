@@ -16,7 +16,7 @@ const createSpecification = (label, value) => `
   </div>`;
 
 const setExpanded = (card, isExpanded) => {
-  const button = card.querySelector('.product-card__summary');
+  const button = card.querySelector('.product-card__summary-toggle');
   const details = card.querySelector('.product-card__details');
   card.classList.toggle('is-expanded', isExpanded);
   button.setAttribute('aria-expanded', String(isExpanded));
@@ -42,17 +42,22 @@ const createCard = (product) => {
         </button>
       </div>
     </div>
-    <button class="product-card__summary" type="button" aria-expanded="false" aria-controls="${detailsId}">
-      <span class="product-card__identity">
-        <span class="product-card__meta">${product.brand}</span>
-        <span class="product-card__title">${product.name}</span>
-        <span class="product-card__color">${product.color}</span>
-      </span>
-      <span class="product-card__price-block">
-        <strong class="product-card__price">${formatPrice(product.price)}</strong>
-        <span class="product-card__expand" aria-hidden="true">+</span>
-      </span>
-    </button>
+    <div class="product-card__summary">
+      <button class="product-card__summary-toggle" type="button" aria-expanded="false" aria-controls="${detailsId}">
+        <span class="product-card__identity">
+          <span class="product-card__meta">${product.brand}</span>
+          <span class="product-card__title">${product.name}</span>
+          <span class="product-card__color">${product.color}</span>
+        </span>
+        <span class="product-card__price-block">
+          <strong class="product-card__price">${formatPrice(product.price)}</strong>
+          <span class="product-card__expand" aria-hidden="true">+</span>
+        </span>
+      </button>
+      <button class="product-card__add btn-reset" type="button" data-product-id="${product.id}" aria-pressed="false" aria-label="Добавить ${product.name} в корзину" title="Добавить в корзину">
+        <img src="img/shopping-cart.svg" width="18" height="18" alt="">
+      </button>
+    </div>
     <div class="product-card__details" id="${detailsId}" aria-hidden="true">
       <p class="product-card__details-heading">Характеристики</p>
       <div class="product-card__specs">
@@ -90,8 +95,13 @@ const createCard = (product) => {
     if (!visual.contains(document.activeElement)) setView('center');
   });
 
-  card.querySelector('.product-card__summary').addEventListener('click', () => {
+  card.querySelector('.product-card__summary-toggle').addEventListener('click', () => {
     setExpanded(card, !card.classList.contains('is-expanded'));
+  });
+
+  card.querySelector('.product-card__add').addEventListener('click', (event) => {
+    event.stopPropagation();
+    document.dispatchEvent(new CustomEvent('flick:cart-add', { detail: product }));
   });
 
   return card;
@@ -107,6 +117,18 @@ const getVisibleProducts = () => {
   if (sortSelect?.value === 'cheap') sorted.sort((a, b) => a.price - b.price);
   if (sortSelect?.value === 'light') sorted.sort((a, b) => parseInt(a.weight, 10) - parseInt(b.weight, 10));
   return sorted;
+};
+
+const updateCartButtons = (event) => {
+  const cartProductIds = new Set(event.detail.items.map(({ product }) => product.id));
+
+  document.querySelectorAll('.product-card__add').forEach((button) => {
+    const isAdded = cartProductIds.has(button.dataset.productId);
+    const productName = button.closest('.product-card')?.querySelector('.product-card__title')?.textContent.trim();
+    button.classList.toggle('is-added', isAdded);
+    button.setAttribute('aria-pressed', String(isAdded));
+    button.setAttribute('aria-label', isAdded ? `${productName} уже в корзине` : `Добавить ${productName} в корзину`);
+  });
 };
 
 const renderCatalog = () => {
@@ -132,4 +154,5 @@ filterButtons.forEach((button) => {
 
 searchInput?.addEventListener('input', renderCatalog);
 sortSelect?.addEventListener('change', renderCatalog);
+document.addEventListener('flick:cart-updated', updateCartButtons);
 renderCatalog();

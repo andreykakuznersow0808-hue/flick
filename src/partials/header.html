@@ -13,10 +13,24 @@
       </button>
     </form>
 
-    <button class="header-cart btn-reset" type="button" aria-label="Корзина, 0 товаров" title="Корзина">
+    <button class="header-cart btn-reset" type="button" aria-label="Корзина, 0 товаров" aria-expanded="false" aria-controls="cart-panel" title="Корзина">
       <img class="header-cart__icon" src="img/shopping-cart.svg" width="24" height="24" alt="">
       <span class="header-cart__count" aria-hidden="true">0</span>
     </button>
+
+    <div class="cart-panel" id="cart-panel" hidden>
+      <div class="cart-panel__header">
+        <strong>Корзина</strong>
+        <button class="cart-panel__close btn-reset" type="button" aria-label="Закрыть корзину">×</button>
+      </div>
+      <p class="cart-panel__empty">Корзина пока пуста</p>
+      <ul class="cart-panel__items"></ul>
+      <div class="cart-panel__total">
+        <span>Итого</span>
+        <strong>0 ₽</strong>
+      </div>
+      <a class="cart-panel__checkout" href="#contact">Перейти к оформлению <span aria-hidden="true">→</span></a>
+    </div>
 
     <nav class="site-navigation" id="site-navigation" aria-label="Основная навигация">
       <a class="site-navigation__link" href="#catalog">Каталог</a>
