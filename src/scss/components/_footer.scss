@@ -1,0 +1,43 @@
+@use '../vars' as *;
+
+.site-footer {
+  background: color('surface');
+}
+
+.site-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 92px;
+}
+
+.brand--footer {
+  font-size: 23px;
+
+  .brand__mark {
+    width: 29px;
+    height: 25px;
+  }
+}
+
+.site-footer__note,
+.site-footer__up {
+  color: color('muted');
+  font-size: 13px;
+}
+
+.site-footer__up {
+  color: color('blue');
+  font-weight: 700;
+}
+
+@media (max-width: breakpoint('phone')) {
+  .site-footer__inner {
+    min-height: 78px;
+  }
+
+  .site-footer__note {
+    display: none;
+  }
+}

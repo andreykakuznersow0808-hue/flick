@@ -1,0 +1,160 @@
+@use '../vars' as *;
+@use '../mixins' as *;
+
+.hero {
+  color: color('surface');
+  background: linear-gradient(110deg, color('blue-dark') 0%, color('blue') 70%, #38baf2 100%);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr);
+  min-height: 456px;
+}
+
+.hero__content {
+  align-self: center;
+  padding: 64px 0;
+}
+
+.hero__title {
+  max-width: 720px;
+  margin: 20px 0 24px;
+  letter-spacing: -.055em;
+  line-height: .98;
+  @include fluid-type(36px, 66px);
+
+  span {
+    color: #aee8ff;
+  }
+}
+
+.hero__description {
+  max-width: 470px;
+  color: rgba(color('surface'), .8);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.hero__content .button {
+  width: 190px;
+  margin-top: 34px;
+}
+
+.hero__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 456px;
+
+  img {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 560px);
+    height: 400px;
+    object-fit: contain;
+    transform: rotate(20deg) translate(4%, -2%);
+    filter: drop-shadow(16px 22px 9px rgba(color('blue-dark'), .26));
+  }
+}
+
+.hero__glow {
+  position: absolute;
+  width: 75%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(#a9edff, .75), rgba(#a9edff, 0) 68%);
+}
+
+.hero__badge {
+  position: absolute;
+  z-index: 2;
+  right: 4%;
+  bottom: 76px;
+  display: grid;
+  place-items: center;
+  width: 94px;
+  height: 94px;
+  border: 1px solid rgba(color('surface'), .45);
+  border-radius: 50%;
+  color: color('surface');
+  background: rgba(color('blue-dark'), .28);
+  font-size: 12px;
+  line-height: 1.1;
+  text-align: center;
+  transform: rotate(10deg);
+
+  strong {
+    font-size: 15px;
+  }
+}
+
+@include at-tablet {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(290px, .85fr);
+  }
+
+  .hero__content {
+    padding: 52px 0;
+  }
+
+  .hero__visual,
+  .hero__grid {
+    min-height: 380px;
+  }
+
+  .hero__visual img {
+    height: 300px;
+  }
+
+  .hero__badge {
+    right: 0;
+    bottom: 48px;
+  }
+}
+
+@include at-phone {
+  .hero__grid {
+    display: block;
+    min-height: 0;
+  }
+
+  .hero__content {
+    padding: 44px 0 10px;
+  }
+
+  .hero__title {
+    margin: 14px 0 18px;
+    font-size: clamp(30px, 10vw, 44px);
+  }
+
+  .hero__description {
+    max-width: 300px;
+    font-size: 14px;
+  }
+
+  .hero__content .button {
+    margin-top: 24px;
+  }
+
+  .hero__visual {
+    min-height: 220px;
+
+    img {
+      width: 90%;
+      height: 220px;
+    }
+  }
+
+  .hero__badge {
+    right: 4%;
+    bottom: 18px;
+    width: 70px;
+    height: 70px;
+    font-size: 10px;
+
+    strong {
+      font-size: 12px;
+    }
+  }
+}

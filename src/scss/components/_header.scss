@@ -1,1 +1,174 @@
-// ваш код
+@use '../vars' as *;
+
+.site-header {
+  position: relative;
+  z-index: 10;
+  background: color('surface');
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+  min-height: 76px;
+}
+
+.brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 3px;
+  color: color('blue');
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -.06em;
+  line-height: 1;
+}
+
+.brand__mark {
+  width: 36px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.site-search {
+  display: flex;
+  flex: 1 1 470px;
+  max-width: 620px;
+  height: 44px;
+  border: 2px solid color('blue');
+  border-radius: 11px;
+  background: color('surface');
+
+  &:focus-within {
+    box-shadow: 0 0 0 4px rgba(color('blue'), .12);
+  }
+}
+
+.site-search__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0 13px;
+  outline: 0;
+  background: transparent;
+  font-size: 14px;
+}
+
+.site-search__submit {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  border-radius: 7px;
+  color: color('surface');
+  background: color('blue');
+
+  svg {
+    width: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 1.8;
+  }
+}
+
+.site-navigation {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 32px);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.site-navigation__link,
+.site-footer__up {
+  transition: color .2s ease;
+
+  &:hover {
+    color: color('blue');
+  }
+}
+
+.header-contact {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.header-contact__caption {
+  color: color('muted');
+  font-size: 11px;
+}
+
+.header-contact__phone {
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.menu-toggle {
+  display: none;
+  width: 34px;
+  height: 34px;
+
+  span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    margin: 5px auto;
+    background: color('ink');
+    transition: transform .2s ease;
+  }
+}
+
+@media (max-width: breakpoint('tablet')) {
+  .header-contact {
+    display: none;
+  }
+
+  .site-navigation {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: breakpoint('phone')) {
+  .site-header__inner {
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding: 12px 0;
+  }
+
+  .site-search {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .site-navigation {
+    position: absolute;
+    inset: 100% var(--container-gutter) auto;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 16px;
+    border-top: 1px solid color('line');
+    background: color('surface');
+    box-shadow: 0 12px 24px rgba(color('ink'), .12);
+
+    &.is-open {
+      display: flex;
+    }
+  }
+
+  .site-navigation__link {
+    padding: 12px 0;
+  }
+
+  .menu-toggle {
+    display: block;
+    margin-left: auto;
+  }
+}

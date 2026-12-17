@@ -1,100 +1,159 @@
+@use 'vars' as *;
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-.page {
-  height: 100%;
-  font-family: var(--font-family, sans-serif);
-  -webkit-text-size-adjust: 100%;
+html {
   scroll-behavior: smooth;
 }
 
-.page__body {
+body {
   margin: 0;
-  min-width: 360px;
-  min-height: 100%;
+  min-width: 320px;
+  color: color('ink');
+  background: color('page');
+  font-family: $font-family;
   font-size: 16px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
 }
 
-img {
-  height: auto;
-  max-width: 100%;
-  object-fit: cover;
+body.is-menu-open {
+  overflow: hidden;
 }
 
-a {
-  text-decoration: none;
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
 }
 
-.site-container {
-  overflow: hidden; // если используете на сайте position: sticky - уберите эту настройку
-}
-
-.is-hidden {
-  display: none !important; /* stylelint-disable-line declaration-no-important */
-}
-
-.btn-reset {
-  border: none;
-  padding: 0;
-  background-color: transparent;
+button,
+select,
+input[type='submit'] {
   cursor: pointer;
 }
 
-.list-reset {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid color('orange');
+  outline-offset: 3px;
 }
 
-.input-reset {
-  -webkit-appearance: none;
-  appearance: none;
-  border: none;
-  border-radius: 0;
-  background-color: #fff;
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-  &::-webkit-search-decoration,
-  &::-webkit-search-cancel-button,
-  &::-webkit-search-results-button,
-  &::-webkit-search-results-decoration {
-    display: none;
-  }
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.site-container {
+  overflow: hidden;
+}
+
+.container {
+  width: min(100% - (var(--container-gutter) * 2), var(--container-width));
+  margin: 0 auto;
+}
+
+.section {
+  padding: 112px 0;
 }
 
 .visually-hidden {
   position: absolute;
   overflow: hidden;
   margin: -1px;
-  border: 0;
-  padding: 0;
   width: 1px;
   height: 1px;
+  border: 0;
+  padding: 0;
   clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
-.container {
-  margin: 0 auto;
-  padding: 0 var(--container-offset);
-  max-width: var(--container-width);
+.eyebrow {
+  color: rgba(color('surface'), .7);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.2;
+  text-transform: uppercase;
 }
 
-.centered {
-  text-align: center;
+.eyebrow--blue {
+  color: color('blue');
 }
 
-.dis-scroll {
-  position: fixed;
-  left: 0;
-  top: 0;
-  overflow: hidden;
-  width: 100%;
-  height: 100vh;
-  overscroll-behavior: none;
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 52px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 20px;
+  font-weight: 700;
+  transition: background-color .2s ease, color .2s ease, transform .2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
 }
 
-.page--ios .dis-scroll {
-  position: relative;
+.button--primary {
+  color: color('surface');
+  background: color('blue');
+
+  &:hover {
+    background: darken(color('blue'), 8%);
+  }
+}
+
+.button--light {
+  color: color('ink');
+  background: color('surface');
+
+  &:hover {
+    color: color('blue');
+  }
+}
+
+@media (max-width: breakpoint('tablet')) {
+  :root {
+    --container-gutter: 24px;
+  }
+
+  .section {
+    padding: 80px 0;
+  }
+}
+
+@media (max-width: breakpoint('phone')) {
+  :root {
+    --container-gutter: 14px;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
 }

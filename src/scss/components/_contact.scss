@@ -1,0 +1,131 @@
+@use '../vars' as *;
+@use '../mixins' as *;
+
+.contact {
+  color: color('surface');
+  background: color('blue-dark');
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(420px, 1.1fr);
+  gap: 80px;
+  align-items: start;
+}
+
+.contact__title {
+  margin-top: 18px;
+  letter-spacing: -.06em;
+  line-height: .98;
+  @include fluid-type(34px, 56px);
+
+  span {
+    color: #8bdfff;
+  }
+}
+
+.contact__description {
+  max-width: 400px;
+  margin-top: 24px;
+  color: rgba(color('surface'), .7);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.feedback-form {
+  @include surface-card;
+  border: 0;
+  padding: 28px;
+  color: color('ink');
+}
+
+.feedback-form__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-field--wide {
+  grid-column: 1 / -1;
+}
+
+.form-field__label {
+  color: color('muted');
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.form-field__input {
+  width: 100%;
+  border: 1px solid color('line');
+  border-radius: 8px;
+  padding: 12px 13px;
+  outline: 0;
+  background: color('page');
+  font-size: 14px;
+  transition: border-color .2s ease, background-color .2s ease;
+
+  &:focus {
+    border-color: color('blue');
+    background: color('surface');
+  }
+}
+
+.form-field__textarea {
+  resize: vertical;
+}
+
+.feedback-form__submit {
+  width: 100%;
+  margin-top: 22px;
+}
+
+.feedback-form__status {
+  min-height: 20px;
+  margin-top: 12px;
+  color: color('success');
+  font-size: 13px;
+  font-weight: 700;
+
+  &.is-error {
+    color: #b42318;
+  }
+}
+
+.feedback-form__policy {
+  margin-top: 4px;
+  color: color('muted');
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+@include at-tablet {
+  .contact__grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .contact__description {
+    max-width: 600px;
+  }
+}
+
+@include at-phone {
+  .feedback-form {
+    padding: 20px 16px;
+  }
+
+  .feedback-form__fields {
+    grid-template-columns: 1fr;
+  }
+
+  .form-field--wide {
+    grid-column: auto;
+  }
+}

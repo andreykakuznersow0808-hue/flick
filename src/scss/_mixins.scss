@@ -1,9 +1,31 @@
-@import "./mixins/breakpoint";
-@import "./mixins/burger";
-@import "./mixins/checkbox";
-@import "./mixins/font-face";
-@import "./mixins/flex";
-@import "./mixins/mini";
-@import "./mixins/tabs";
-@import "./mixins/disable-mob-hover";
-@import "./mixins/layout";
+@use 'vars' as *;
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 3px solid color('orange');
+    outline-offset: 3px;
+  }
+}
+
+@mixin surface-card($radius: 14px) {
+  border: 1px solid color('line');
+  border-radius: $radius;
+  background: color('surface');
+  box-shadow: 0 10px 30px rgba(color('ink'), .04);
+}
+
+@mixin fluid-type($min, $max, $min-width: 360px, $max-width: 1440px) {
+  font-size: clamp($min, calc(#{$min} + (#{$max} - #{$min}) * ((100vw - #{$min-width}) / (#{$max-width} - #{$min-width}))), $max);
+}
+
+@mixin at-tablet {
+  @media (max-width: breakpoint('tablet')) {
+    @content;
+  }
+}
+
+@mixin at-phone {
+  @media (max-width: breakpoint('phone')) {
+    @content;
+  }
+}

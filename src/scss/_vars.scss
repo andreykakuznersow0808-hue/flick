@@ -1,12 +1,37 @@
-// если вы хотите использовать sass-переменные - удалите root
-// colors
-:root {
-  // base
-  --font-family: "Open Sans", sans-serif;
-  --content-width: 1170px;
-  --container-offset: 15px;
-  --container-width: calc(var(--content-width) + (var(--container-offset) * 2));
+$colors: (
+  'ink': #111928,
+  'muted': #566478,
+  'blue': #086cf5,
+  'blue-dark': #082453,
+  'blue-soft': #e8f2ff,
+  'surface': #ffffff,
+  'page': #e8edf4,
+  'line': #d4dce8,
+  'success': #08734a,
+  'orange': #e07712
+);
 
-  // colors
-  --light-color: #fff;
+$font-family: 'Inter', Arial, sans-serif;
+$container-width: 1336px;
+$container-gutter: 52px;
+$breakpoints: (
+  'tablet': 1079px,
+  'phone': 699px
+);
+
+@function color($name) {
+  @return map-get($colors, $name);
+}
+
+@function breakpoint($name) {
+  @return map-get($breakpoints, $name);
+}
+
+:root {
+  --font-family: #{$font-family};
+  --container-width: #{$container-width};
+  --container-gutter: #{$container-gutter};
+  --color-ink: #{color('ink')};
+  --color-blue: #{color('blue')};
+  --color-page: #{color('page')};
 }

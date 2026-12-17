@@ -1,0 +1,32 @@
+<section class="catalog section" id="catalog" aria-labelledby="catalog-title">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow eyebrow--blue">Подборка FLICK</p>
+        <h2 class="section-heading__title" id="catalog-title">Игровые мыши</h2>
+      </div>
+      <p class="section-heading__description">Нажми на карточку, чтобы раскрыть характеристики и сравнить модели.</p>
+    </div>
+
+    <div class="catalog-toolbar" id="catalog-toolbar">
+      <div class="catalog-filters" role="group" aria-label="Фильтр по бренду">
+        <button class="catalog-filter catalog-filter--active" type="button" data-brand="all">Все бренды</button>
+        <button class="catalog-filter" type="button" data-brand="Logitech">Logitech</button>
+        <button class="catalog-filter" type="button" data-brand="Razer">Razer</button>
+        <button class="catalog-filter" type="button" data-brand="Pulsar">Pulsar</button>
+        <button class="catalog-filter" type="button" data-brand="Другие">Другие</button>
+      </div>
+      <label class="catalog-sort">
+        <span class="visually-hidden">Сортировка товаров</span>
+        <select id="catalog-sort">
+          <option value="popular">Сначала популярные</option>
+          <option value="cheap">Сначала дешевле</option>
+          <option value="light">Сначала легче</option>
+        </select>
+      </label>
+    </div>
+
+    <p class="catalog-status" id="catalog-status" aria-live="polite"></p>
+    <div class="product-grid" id="product-grid"></div>
+  </div>
+</section>
